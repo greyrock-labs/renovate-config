@@ -12,5 +12,6 @@
   "automergeType": "pr",
   "platformAutomerge": true,
   "automergeStrategy": "squash",
-  "ignoreTests": false
+  "ignoreTests": false,
+  "rebaseWhen": "conflicted"
 }
