@@ -34,6 +34,7 @@ These are the owner's hard rules, in every repository. This one is public.
 
 - Agents act on GitHub only as `greyrock-agent-smith`: every commit, push, pull request, comment,
   merge and read. Never as the owner, and never with the owner's `gh` login, git identity or keys.
+- Commits have no `Co-Authored-By: Claude` line. GitHub would show the agent as two authors.
 - Local Claude Code sessions use the wrappers in `$XDG_RUNTIME_DIR/bao-claude-code/`: `tgit` for git
   and `tgh` for `gh`. Never change the repository's or the global git config.
 - Cloud sessions have no wrappers. Before the first write there, `gh api user --jq .login` must answer
