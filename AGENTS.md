@@ -12,8 +12,11 @@ change here reaches all of them on their next Renovate run, without a pull reque
 - Update `README.md` in the same pull request when a change makes it stale.
 - Check a preset before pushing:
   `npx --yes --package renovate -- renovate-config-validator --no-global default.json pr-labels.json`
-- Kritika reviews every pull request. Answer a finding that doesn't apply on its thread, then ask
-  for a new review with the comment `@greyrock-kritika review`.
+- Kritika reviews every pull request. Answer all findings in one ordinary
+  comment that does not mention the bot, because every reply in a thread starts another model run.
+  Then resolve only the threads that are fixed or do not apply: resolving one dismisses its finding.
+  Ask for a new review with the comment `@greyrock-kritika review` only on a Renovate pull request
+  that the check blocks; on others it passes anyway.
 - Don't merge, relabel or push to an open Renovate pull request unless the owner says so for that one.
 - `gh pr` doesn't work in cloud sessions. Use the API there:
   - open: `gh api repos/greyrock-labs/renovate-config/pulls -f title=... -f head=<branch> -f base=main -F body=@<file>`
